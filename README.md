@@ -16,11 +16,15 @@ For each savings target, the model comparison splits by company identifier, not 
 
 The aggregate peer-evidence function compares initiatives within a selected industry/geography cohort. Repeated records from one company are reduced to one contribution per initiative. Similarity weights vary with each company's size and emissions rather than applying a constant multiplier to the whole cohort. Results with fewer than five contributing companies per reported outcome are suppressed. The ranking uses relative carbon (40%), financial (40%) and capital expenditure (20%) percentile scores; the weights are explicit design choices, not learned optimal weights.
 
+## Local decision-support application
+
+Launch `python climate_app.py` after installing the validation dependencies, then open http://127.0.0.1:8060. Select an industry, geography, company size and emissions profile to compare eligible initiatives. The local application reports historical weighted peer medians, contributing-company counts and the explicit relative ranking. It does not expose raw company records or send input to an external service. It is not intended for public hosting with the underlying dataset.
+
 ## Run
 
 ```bash
 python -m pip install -r requirements-validation.txt
-python -m unittest -v test_climate_validation
+python -m unittest -v test_climate_validation test_climate_app
 python climate_validation.py
 ```
 
