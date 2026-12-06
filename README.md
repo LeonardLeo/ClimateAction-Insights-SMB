@@ -26,6 +26,22 @@ python climate_validation.py
 
 The new audit and evaluation report is saved as `results-validation/validation.json`. No company identifiers or individual company records are exported by the new validation script. The original source scripts and historical trained models remain in their existing folders.
 
+## Verified results
+
+The original Parquet source contains 580,705 initiative records from 27,905 distinct company IDs. None of the selected analytical columns were missing after validation; 74,385 records had negative financial savings, which were retained. The company-disjoint split covered 464,882 training rows from 22,324 companies and 115,823 evaluation rows from 5,581 companies, with no company overlap.
+
+| Model | Carbon R² | Carbon MAE (tCO₂e) | Financial R² | Financial MAE (£) |
+| --- | ---: | ---: | ---: | ---: |
+| Median baseline | −0.0605 | 480.35 | −0.0157 | 57,264.13 |
+| Ridge, profile and initiative descriptors | 0.3700 | 492.95 | 0.3146 | 56,401.00 |
+| Numeric gradient boosting | 0.2308 | 601.30 | 0.0486 | 69,028.75 |
+
+![Company-disjoint regression comparison](docs/model-comparison.svg)
+
+The ridge specification explains more variance than the alternatives, but its carbon MAE is worse than the median baseline. The evaluation therefore does not support presenting the model as a generally reliable company-specific savings forecast. The company-disjoint partition is internal to the existing corpus, not an external dataset.
+
+The [recorded validation](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47703473599) passed four automated tests and returned a five-initiative aggregate example from a cohort of 310 companies. Each reported outcome met the minimum support rule; no company identifier or individual record is included in the exported report.
+
 ## Interpretation
 
 Recorded savings are historical dataset outcomes. Aggregate peer evidence is not a guarantee of savings for another company, nor is a regression estimate a causal impact assessment. The time basis of the recorded savings fields has not been independently established, so the updated analysis reports the units present in the source rather than assuming annual savings or monthly payback. The availability of each descriptor before an initiative is undertaken also needs to be verified for a prospective deployment.
