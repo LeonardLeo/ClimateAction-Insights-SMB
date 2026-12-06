@@ -20,6 +20,10 @@ The aggregate peer-evidence function compares initiatives within a selected indu
 
 Launch `python climate_app.py` after installing the validation dependencies, then open http://127.0.0.1:8060. Select an industry, geography, company size and emissions profile to compare eligible initiatives. The local application reports historical weighted peer medians, contributing-company counts and the explicit relative ranking. It does not expose raw company records or send input to an external service. It is not intended for public hosting with the underlying dataset.
 
+The [browser verification](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47708136679) passed six automated tests and exercised the original-data company-profile form at desktop and mobile widths. The selected information and communication cohort in the City of London contained 310 company IDs; the example returned five supported initiatives. The screenshot evidence is included with the workflow artifacts.
+
+A code-only application ZIP can be built using `python package_app.py`. Run the extracted application with `python climate_app.py --data /path/to/company_initiatives.parquet`. The package intentionally does not redistribute the original company data, Power BI files or historical saved models.
+
 ## Run
 
 ```bash

@@ -1,6 +1,7 @@
 """Local decision-support explorer of aggregate historical peer evidence."""
 from pathlib import Path
 import math
+import argparse
 from flask import Flask,render_template,request,Response
 import pandas as pd
 from climate_validation import SOURCE,load_frame,peer_evidence,GROUP,COHORT,CARBON,FINANCIAL,CAPEX
@@ -8,8 +9,11 @@ from climate_validation import SOURCE,load_frame,peer_evidence,GROUP,COHORT,CARB
 def create_app(frame=None):
     frame=load_frame(SOURCE) if frame is None else frame
     cohorts=frame.dropna(subset=[GROUP,*COHORT]).groupby(COHORT,observed=True)[GROUP].nunique()
-    choices={str(i):sorted(str(g) for (_,g),n in cohorts.items() if _==i and n>=5) for i in cohorts.index.get_level_values(0).unique()}
-    choices={i:g for i,g in sorted(choices.items()) if g}
+    choices={}
+    for (industry,geography),count in cohorts.items():
+        if count>=5:choices.setdefault(str(industry),[]).append(str(geography))
+    choices={i:sorted(g) for i,g in sorted(choices.items())}
+    labels={i:i.split(": ",1)[-1].title() for i in choices}
     if not choices:raise ValueError("No eligible peer cohorts")
     app=Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"]=8192
@@ -30,10 +34,13 @@ def create_app(frame=None):
                     raise ValueError("Enter 1–10,000,000 employees and nonnegative finite emissions.")
                 rows=peer_evidence(frame,industry,geography,e,c)
             except ValueError as exc:error=str(exc)
-        return render_template("climate.html",choices=choices,industry=industry,geography=geography,
+        return render_template("climate.html",choices=choices,labels=labels,industry=industry,geography=geography,
                                employees=employees,emissions=emissions,rows=rows,error=error,searched=searched,
                                n_companies=int(cohorts.get((industry,geography),0)))
     return app
 
 if __name__=="__main__":
-    create_app().run(host="127.0.0.1",port=8060,debug=False)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data",type=Path,default=SOURCE)
+    args=parser.parse_args()
+    create_app(load_frame(args.data)).run(host="127.0.0.1",port=8060,debug=False)
