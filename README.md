@@ -1,95 +1,33 @@
-# ClimateAction-Insights-SMB
+# ClimateAction Insights for SMBs
 
-**Author**: Leonard Onyiriuba  
-**Last Updated**: May 2025
+A data analytics and decision-support project for exploring carbon-reduction initiatives, company characteristics and recorded financial and carbon savings. The original work includes exploratory analysis, regression models, a Power BI dashboard and a prototype recommendation workflow.
 
-## 📘 Overview
+## Explore the existing dashboard
 
-**ClimateAction-Insights-SMB** is a data analytics and predictive modeling project designed to help Small and Medium-sized Businesses (SMBs) make informed, data-driven decisions around carbon reduction initiatives. The solution combines exploratory data analysis, predictive modeling, and a Power BI dashboard to surface insights that can support strategic sustainability planning.
+[Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb). The local Power BI file is `smb_data_analysis/dashboard.pbix`. The archived exploratory charts are in `eda/` and `product/figure/`.
 
----
+![Original initiative category overview](product/figure/initiative_categories_overview.png)
 
-## 📁 Project Structure
+## Validating the Python workflow
 
-```text
-ClimateAction-Insights-SMB/
-├── data/                            # Raw and preprocessed data files
-│   ├── company_initiatives.parquet
-│   └── deidentified_company_initiatives.xlsx
-│
-├── eda/                             # Exploratory Data Analysis
-│   ├── correlation_summary/         # Correlation matrices and insights
-│   ├── eda_clean_data/              # Cleaned datasets
-│   ├── eda_encoded_data/            # Encoded versions of datasets
-│   ├── eda_model_data/              # Final datasets used in modeling
-│   ├── eda_processed_data/          # Intermediate processing
-│   └── eda_viz/                     # EDA visualizations
-│
-├── predictive_modeling/            # Regression models for prediction
-│   ├── Predicting_Initiative_Carbon_Savings_t_CO2e/
-│   │   └── results/                 # Models and results
-│   └── Predicting_Initiative_Financial_Savings/
-│       └── results/                 # Models and results
-│
-├── smb_data_analysis/              # Data prep for dashboard
-├── dashboard.pbix                  # Power BI dashboard file
-├── utils.py                        # Utility functions
-├── notes.txt                       # Research notes and scratchpad
-├── README.md                       # Project documentation
+The new `climate_validation.py` reads the original `data/company_initiatives.parquet` directly rather than relying on precomputed intermediate datasets. It validates the expected schema, records missing data and negative outcomes, and separates the exploratory recommendation procedure from model evaluation.
+
+For each savings target, the model comparison splits by company identifier, not by individual initiative row, preventing a company's records from appearing in both training and evaluation partitions. The predictors are restricted to declared profile and initiative descriptors; the other savings target, return-on-investment measures and payback calculations are excluded. A median baseline, regularised linear model with categorical encoding and a numeric gradient boosting model are evaluated on the same company-disjoint split for each target.
+
+The aggregate peer-evidence function compares initiatives within a selected industry/geography cohort. Repeated records from one company are reduced to one contribution per initiative. Similarity weights vary with each company's size and emissions rather than applying a constant multiplier to the whole cohort. Results with fewer than five contributing companies per reported outcome are suppressed. The ranking uses relative carbon (40%), financial (40%) and capital expenditure (20%) percentile scores; the weights are explicit design choices, not learned optimal weights.
+
+## Run
+
+```bash
+python -m pip install -r requirements-validation.txt
+python -m unittest -v test_climate_validation
+python climate_validation.py
 ```
 
+The new audit and evaluation report is saved as `results-validation/validation.json`. No company identifiers or individual company records are exported by the new validation script. The original source scripts and historical trained models remain in their existing folders.
 
----
+## Interpretation
 
-## 💡 Key Features
+Recorded savings are historical dataset outcomes. Aggregate peer evidence is not a guarantee of savings for another company, nor is a regression estimate a causal impact assessment. The time basis of the recorded savings fields has not been independently established, so the updated analysis reports the units present in the source rather than assuming annual savings or monthly payback. The availability of each descriptor before an initiative is undertaken also needs to be verified for a prospective deployment.
 
-- 📊 **Exploratory Data Analysis (EDA)**  
-  Comprehensive correlation, distribution, and feature analysis to understand company behavior and initiative impacts.
-
-- 🤖 **Predictive Modeling**  
-  Two regression models:
-  - Predicting initiative carbon savings (`t_CO2e`)
-  - Predicting financial savings from initiatives (`GBP`)
-
-- 📉 **Feature Selection & Transformation**  
-  Includes statistical feature selection (`SelectFpr`, `SelectKBest`), log transformation, and standardization.
-
-- 📈 **Performance Metrics**  
-  Reports `R²`, `MAE`, `MSE`, `RMSE`, and cross-validation scores to ensure model robustness.
-
-- 📊 **Interactive Dashboard (Power BI)**  
-  Visual analytics to explore relationships between company profiles and carbon-related initiative outcomes.
-
----
-
-## 📌 Power BI Dashboard
-
-🔗 [PowerBI Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb)
-
----
-
-## 🧰 Requirements
-
-> Although no `requirements.txt` was used, the core libraries include:
-
-- `pandas`
-- `numpy`
-- `scikit-learn`
-- `matplotlib`
-- `seaborn`
-- `joblib`
-- `openpyxl`
-
-You can install them manually or use your preferred environment manager.
-
----
-
-## 🚀 How to Run
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/ClimateAction-Insights-SMB.git
-   cd ClimateAction-Insights-SMB
-
-2. Open dashboard.pbix in Power BI Desktop to explore the interactive dashboard.
-
+The original public Power BI dashboard is retained; it has not been freshly evaluated in Power BI Desktop as part of the new Python workflow. The raw data provenance and redistribution terms should be reviewed before publishing further copies.
