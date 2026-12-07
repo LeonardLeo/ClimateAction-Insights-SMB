@@ -33,7 +33,7 @@ def register_workspace(app,frame):
                           int(values["support"]))
                 result=ix.compare(p)
                 all_rows=result["rows"]
-                selected=list(dict.fromkeys(args.getlist("selected")))
+                selected=list(dict.fromkeys(n for n in args.getlist("selected") if n))
                 if selected:
                     if not 2<=len(selected)<=3:raise ValueError("Choose two or three initiatives to compare.")
                     available={r["initiative"]:r for r in all_rows}

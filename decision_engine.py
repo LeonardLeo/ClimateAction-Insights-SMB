@@ -120,7 +120,7 @@ class EvidenceIndex:
             for col,label in zip(OUTCOMES,["carbon","financial","capital"]):
                 q1,med,q3=weighted_quantiles(complete[col],w)
                 row[label]={"q1":q1,"median":med,"q3":q3,
-                            "unweighted_median":float(np.median(complete[col]))}
+                            "unweighted_median":weighted_quantiles(complete[col],np.ones(len(complete)),(.5,))[0]}
             row["negative_financial_share"]=float(w[complete[FINANCIAL].to_numpy()<0].sum()/w.sum())
             row["within_budget_share"]=None if profile.budget is None else float(w[complete[CAPEX].to_numpy()<=profile.budget].sum()/w.sum())
             rows.append(row)

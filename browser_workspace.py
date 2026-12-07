@@ -52,7 +52,16 @@ def run():
             page.get_by_role("button",name="Compare selected").click()
             page.get_by_role("heading",name="Side-by-side comparison").wait_for()
             assert page.locator(".compare-grid article").count()==2
+            assert page.locator(".ranked").count()==0
             shot(page,"comparison")
+            page.get_by_role("link",name="Close comparison").click()
+            page.locator(".all-compare summary").click()
+            options=page.locator("#compare-option-0 option").all_text_contents()
+            assert len(options)==10
+            page.locator("#compare-option-0").select_option(index=1)
+            page.locator("#compare-option-1").select_option(index=9)
+            page.get_by_role("button",name="Compare alternatives").click()
+            assert page.locator(".compare-grid article").count()==2
             page.get_by_role("link",name="Close comparison").click()
             page.locator("#budget").fill("10000")
             page.get_by_role("button",name="Find initiatives").click()
@@ -64,6 +73,10 @@ def run():
             page.get_by_role("button",name="Apply",exact=True).click()
             page.set_viewport_size({"width":390,"height":844})
             assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+            assert not page.locator("#profile-form").is_visible()
+            page.get_by_role("button",name="Edit profile & preferences").click()
+            assert page.locator("#profile-form").is_visible()
+            page.get_by_role("button",name="Edit profile & preferences").click()
             shot(page,"mobile")
             browser.close()
     finally:server.shutdown()

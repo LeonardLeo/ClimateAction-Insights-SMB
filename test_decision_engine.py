@@ -21,6 +21,7 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(weighted_quantiles([1,2,3,4],[1]*4),[1,2,3])
         self.assertEqual(weighted_quantiles([1,9],[1,10]),[9,9,9])
         self.assertAlmostEqual(effective_size([1]*8),8)
+        self.assertEqual(weighted_quantiles([1,2,3,4],[1]*4,(.5,))[0],2)
         self.assertLess(effective_size([1,.001,.001,.001,.001]),3)
         for w in ([0,1],[float("nan"),1],[-1,1]):
             with self.assertRaises(ValueError):weighted_quantiles([1,2],w)
