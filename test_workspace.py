@@ -12,7 +12,9 @@ class WorkspaceTests(unittest.TestCase):
         self.assertIn(b"Lighting",r.data);self.assertNotIn(b"Heat pump",r.data)
     def test_search_sort(self):
         r=self.client.get("/workspace",query_string=self.query|{"q":"heat","sort":"carbon"})
-        self.assertIn(b"Heat pump",r.data);self.assertNotIn(b"Lighting",r.data)
+        table=r.data.split(b"<tbody>",1)[1].split(b"</tbody>",1)[0]
+        self.assertIn(b"Heat pump",table);self.assertNotIn(b"Lighting",table)
+        self.assertIn(b'<option value="Lighting">',r.data)
     def test_compare(self):
         r=self.client.get("/workspace",query_string=self.query|{"selected":["Lighting","Heat pump"]})
         self.assertIn(b"Side-by-side comparison",r.data)
