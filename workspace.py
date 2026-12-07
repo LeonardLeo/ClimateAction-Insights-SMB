@@ -18,6 +18,30 @@ def shared_ranges(rows):
             values["range_plot"]={"left":positions[0],"width":positions[2]-positions[0],"mid":positions[1],"lo":lo,"hi":hi}
     return rows
 
+def opportunity_map(rows):
+    """Linear axes in original units; display all budget-eligible alternatives."""
+    if not rows:return None
+    import math
+    def bounds(values):
+        low=min(0,min(values));high=max(0,max(values))
+        if low==high:high=low+1
+        step=10**math.floor(math.log10((high-low)/4))
+        step=next((step*i for i in (1,2,5,10) if step*i>=(high-low)/4),step*10)
+        return math.floor(low/step)*step,math.ceil(high/step)*step,step
+    def label(v):
+        if abs(v)>=1e6:return f"{v/1e6:g}m"
+        if abs(v)>=1000:return f"{v/1000:g}k"
+        return f"{v:g}"
+    xl,xh,xs=bounds([r["capital"]["median"] for r in rows])
+    yl,yh,ys=bounds([r["carbon"]["median"] for r in rows])
+    x=lambda v:58+(v-xl)/(xh-xl)*692
+    y=lambda v:298-(v-yl)/(yh-yl)*270
+    def ticks(lo,hi,step,pos):
+        return [{"pos":pos(lo+i*step),"label":label(lo+i*step)} for i in range(round((hi-lo)/step)+1)]
+    pts=[{"x":x(r["capital"]["median"]),"y":y(r["carbon"]["median"]),"name":r["initiative"],
+          "rank":r["rank"],"front":r["pareto"],"capital":r["capital"]["median"],"carbon":r["carbon"]["median"],"financial":r.get("financial",{}).get("median",0),"support":r.get("support_companies",0)} for r in rows]
+    return {"points":pts,"xticks":ticks(xl,xh,xs,x),"yticks":ticks(yl,yh,ys,y)}
+    
 def register_workspace(app,frame):
     ix=EvidenceIndex(frame)
     bp=Blueprint("workspace",__name__)
@@ -35,6 +59,8 @@ def register_workspace(app,frame):
                 "budget":args.get("budget",""),"support":args.get("support","5")}
         query=args.get("q","").strip()[:120]
         sort=args.get("sort","rank")
+        view=args.get("view","directory" if query or sort!="rank" or "page" in args else "map")
+        if view not in ("map","directory"):view="map"
         error=None; result=None; comparison=[]; rows=[]; page=1; pages=1; total=0
         searched="employees" in args
         try:
@@ -63,9 +89,11 @@ def register_workspace(app,frame):
             error=str(exc)
             result=None
         def page_url(n):
-            return url_for("workspace.index",**values,q=query,sort=sort,page=n)
+            return url_for("workspace.index",**values,q=query,sort=sort,page=n,view="directory")
+        def view_url(v):
+            return url_for("workspace.index",**values,q=query,sort=sort,page=page,view=v)
         return render_template("workspace.html",choices=choices,labels=labels,values=values,
             priorities=PRIORITIES,sorts=SORTS,query=query,sort=sort,error=error,result=result,
             comparison=comparison,rows=rows,page=page,pages=pages,total=total,page_url=page_url,
-            searched=searched)
+            searched=searched,view=view,view_url=view_url,opportunity=opportunity_map(result["rows"]) if result and not comparison else None)
     app.register_blueprint(bp)

@@ -2,7 +2,7 @@
 from pathlib import Path
 import math
 import argparse
-from flask import Flask,render_template,request,Response
+from flask import Flask,render_template,request,Response,redirect,url_for
 import pandas as pd
 from climate_validation import SOURCE,load_frame,peer_evidence,GROUP,COHORT,CARBON,FINANCIAL,CAPEX
 
@@ -20,6 +20,10 @@ def create_app(frame=None, *, demo_mode=False):
     app.config["DEMO_MODE"]=demo_mode
 
     @app.get("/")
+    def home():
+        return redirect(url_for("workspace.index",**request.args.to_dict(flat=False)))
+
+    @app.get("/classic")
     def index():
         industry=request.args.get("industry",next(iter(choices)))
         if industry not in choices:industry=next(iter(choices))

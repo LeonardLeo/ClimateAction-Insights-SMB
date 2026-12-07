@@ -33,13 +33,13 @@ The local server binds to loopback. It does not upload records to a remote servi
 
 1. **Define the peer group.** Select industry, geography, employee count and emissions.
 2. **Set priorities.** Balance carbon, financial outcomes and lower capital cost, or emphasise one of the three. Set a capital budget and minimum evidence support if required.
-3. **Screen opportunities.** Search and sort the complete eligible initiative list in six-row pages. Budget screening uses recorded median capital costs; it does not change the relative ranks.
-4. **Compare alternatives.** Select two or three initiatives from any eligible result page. Examine weighted medians, the middle 50% of historical observations, negative financial outcome frequency, effective support and Pareto status.
+3. **Screen opportunities.** Inspect the interactive investment-versus-carbon map, then search and sort the complete eligible initiative list in six-row pages. Budget screening uses recorded median capital costs; it does not change the relative ranks.
+4. **Compare alternatives.** Shortlist two or three initiatives directly from the map, or select them from any eligible result page. Examine weighted medians, the middle 50% of historical observations, negative financial outcome frequency, effective support and Pareto status.
 5. **Interpret the trade-offs.** The priority score is explained through its component percentile ranks. A trade-off frontier marks initiatives not simultaneously dominated on the three outcome medians.
 
 ![Side-by-side comparison with historical ranges](docs/screenshots/comparison.jpg)
 
-[Mobile results](docs/screenshots/mobile.jpg) · [Focused mobile comparison](docs/screenshots/mobile-comparison.jpg)
+[Initiative directory](docs/screenshots/directory.jpg) · [Mobile opportunity map](docs/screenshots/mobile.jpg) · [Mobile comparison](docs/screenshots/mobile-comparison.jpg)
 
 ## Evidence engine
 
@@ -98,7 +98,7 @@ The two original-data audit scripts require the original Parquet at `data/compan
 python render_decision_report.py --input docs/evaluation/decision-audit.json
 ```
 
-Browser validation uses Chromium and Playwright. The application is exercised with the illustrative demo and the original dataset, covering search, pagination, cross-page comparison, budget filtering, error states, responsive behaviour and a standalone package launch.
+Browser validation uses Chromium and Playwright. Tests cover interactive point inspection, keyboard selection, map shortlisting, directory search and pagination, cross-page comparison, budget filtering, responsive layouts, error states and standalone package execution. The [validation results](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47847980374) include 23 automated tests and four automated accessibility checks.
 
 ## Repository structure
 
@@ -117,4 +117,4 @@ The [Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4
 
 ## Scope and data considerations
 
-Historical records are not a guarantee of savings or proof of causal impact. The source does not establish a uniform time basis for financial savings; no annualised return or payback period is inferred. Negative savings are retained. The cohort approach does not guarantee that businesses are representative of the wider SMB population, and five-company suppression alone is not an anonymity guarantee. Original data provenance and redistribution rights need to be verified independently. The code-only package excludes the original data, existing saved models and PBIX. The Power BI report has not been freshly validated in Power BI Desktop.
+Historical records are not a guarantee of savings or proof of causal impact. The source does not establish a uniform time basis for financial savings; no annualised return or payback period is inferred. Negative savings are retained. The cohort approach does not guarantee that businesses are representative of the wider SMB population, and five-company suppression alone is not an anonymity guarantee. Original data provenance and redistribution rights need to be verified independently. The code-only package excludes the original data, existing saved models and PBIX. Power BI is a separate exploratory report; the Python application is independently executable.

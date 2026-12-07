@@ -37,13 +37,31 @@ def run():
             page.goto("http://127.0.0.1:8062/workspace")
             assert page.get_by_text("Illustrative demo data",exact=False).is_visible()
             page.get_by_role("button",name="Find initiatives").click()
-            page.get_by_role("heading",name="Ranked initiatives").wait_for()
+            page.get_by_role("heading",name="Where is the opportunity?").wait_for()
             assert page.locator("tbody tr").count()==6
-            assert "Page 1 of 2" in page.locator(".pagination").inner_text()
+            assert page.locator(".ranked").is_hidden()
+            assert page.locator(".opportunity-svg .point").count()==9
+            assert page.locator(".opportunity").is_visible()
             audit_accessibility(page,"desktop-results")
             page.keyboard.press("Tab")
             assert page.evaluate("document.activeElement !== document.body")
+            page.evaluate("document.activeElement.blur()")
             shot(page,"desktop")
+            page.locator("#inspect-choice").select_option(index=2)
+            assert page.locator("#inspect-name").inner_text() in page.locator("#inspect-choice option").nth(2).inner_text()
+            page.locator("#shortlist-add").click()
+            page.locator(".point").nth(0).focus();page.keyboard.press("Enter")
+            assert page.locator(".point").nth(0).get_attribute("aria-pressed")=="true"
+            page.locator("#shortlist-add").click()
+            assert page.locator("#map-compare-button").is_enabled()
+            page.locator("#map-compare-button").click()
+            assert page.locator(".compare-grid article").count()==2
+            page.get_by_role("link",name="Close comparison").click()
+            page.get_by_role("link",name="Opportunity map").click()
+            page.get_by_role("link",name="Initiative directory").click()
+            assert page.locator(".ranked").is_visible()
+            shot(page,"directory")
+            page.screenshot(path="results-validation/workspace/desktop-viewport.png",full_page=False)
             page.get_by_role("link",name="Next").click()
             assert page.locator("tbody tr").count()==3
             page.get_by_role("link",name="Previous").click()
@@ -80,6 +98,7 @@ def run():
             page.get_by_role("link",name="Close comparison").click()
             page.locator("#budget").fill("10000")
             page.get_by_role("button",name="Find initiatives").click()
+            page.get_by_role("link",name="Initiative directory").click()
             assert 0<page.locator("tbody tr").count()<6
             page.locator("#q").fill("not-a-real-initiative")
             page.get_by_role("button",name="Apply",exact=True).click()
@@ -92,10 +111,14 @@ def run():
             page.get_by_role("button",name="Edit profile & preferences").click()
             assert page.locator("#profile-form").is_visible()
             page.get_by_role("button",name="Edit profile & preferences").click()
+            page.get_by_role("link",name="Opportunity map").click()
             audit_accessibility(page,"mobile-results")
+            assert page.locator(".opportunity-svg .point").count()==3
             shot(page,"mobile")
             page.set_viewport_size({"width":320,"height":720})
             assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+            assert page.locator(".opportunity").is_visible()
+            page.get_by_role("link",name="Initiative directory").click()
             assert page.locator("tbody tr").count()==3
             browser.close()
     finally:server.shutdown()

@@ -1,6 +1,6 @@
 import unittest
 from climate_app import create_app
-from workspace import shared_ranges
+from workspace import shared_ranges, opportunity_map
 from test_decision_engine import fixture
 
 class WorkspaceTests(unittest.TestCase):
@@ -39,4 +39,13 @@ class WorkspaceTests(unittest.TestCase):
         r=shared_ranges(a)
         self.assertEqual(r[0]["carbon"]["range_plot"]["left"],0)
         self.assertEqual(r[1]["carbon"]["range_plot"]["mid"],75)
+    def test_opportunity_map_handles_zero_and_negative_outcomes(self):
+        self.assertIsNone(opportunity_map([]))
+        a=[{"initiative":"A","rank":1,"pareto":True,"capital":{"median":0},"carbon":{"median":-10}},
+           {"initiative":"B","rank":2,"pareto":False,"capital":{"median":0},"carbon":{"median":0}}]
+        plot=opportunity_map(a)
+        self.assertEqual(len(plot["points"]),2)
+        self.assertEqual(plot["points"][0]["x"],plot["points"][1]["x"])
+        self.assertGreater(plot["points"][0]["y"],plot["points"][1]["y"])
+        self.assertTrue(all(58<=p["x"]<=750 and 28<=p["y"]<=298 for p in plot["points"]))
 if __name__=="__main__":unittest.main()
