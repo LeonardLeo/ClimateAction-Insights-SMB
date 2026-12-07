@@ -39,7 +39,7 @@ def run():
             page.get_by_role("button",name="Find initiatives").click()
             page.get_by_role("heading",name="Where is the opportunity?").wait_for()
             assert page.locator("tbody tr").count()==6
-            assert "Page 1 of 2" in page.locator(".pagination").inner_text()
+            assert page.locator(".ranked").is_hidden()
             assert page.locator(".opportunity-svg .point").count()==9
             assert page.locator(".opportunity").is_visible()
             audit_accessibility(page,"desktop-results")
