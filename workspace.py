@@ -6,6 +6,18 @@ PAGE_SIZE=6
 PRIORITIES={"balanced":"Balanced","carbon":"Carbon reduction","financial":"Financial savings","capital":"Lower capital cost"}
 SORTS={"rank":"Priority rank","carbon":"Carbon savings","financial":"Financial savings","capital":"Capital cost","support":"Evidence support"}
 
+def shared_ranges(rows):
+    """Place each historical quartile range on a shared per-outcome scale."""
+    for key in ("carbon","financial","capital"):
+        if not rows:continue
+        lo=min(r[key]["q1"] for r in rows)
+        hi=max(r[key]["q3"] for r in rows)
+        for row in rows:
+            values=row[key]
+            positions=[50.0]*3 if hi==lo else [100*(values[k]-lo)/(hi-lo) for k in ("q1","median","q3")]
+            values["range_plot"]={"left":positions[0],"width":positions[2]-positions[0],"mid":positions[1],"lo":lo,"hi":hi}
+    return rows
+
 def register_workspace(app,frame):
     ix=EvidenceIndex(frame)
     bp=Blueprint("workspace",__name__)
@@ -38,7 +50,7 @@ def register_workspace(app,frame):
                     if not 2<=len(selected)<=3:raise ValueError("Choose two or three initiatives to compare.")
                     available={r["initiative"]:r for r in all_rows}
                     if not all(n in available for n in selected):raise ValueError("A selected initiative is no longer eligible. Choose again.")
-                    comparison=[available[n] for n in selected]
+                    comparison=shared_ranges([available[n] for n in selected])
                 rows=[r for r in all_rows if query.casefold() in r["initiative"].casefold()]
                 key={"rank":lambda r:r["rank"],"carbon":lambda r:-r["carbon"]["median"],
                      "financial":lambda r:-r["financial"]["median"],"capital":lambda r:r["capital"]["median"],

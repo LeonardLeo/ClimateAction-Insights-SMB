@@ -128,8 +128,9 @@ class EvidenceIndex:
             measures=pd.DataFrame([{"carbon":r["carbon"]["median"],"financial":r["financial"]["median"],"capital":-r["capital"]["median"]} for r in rows])
             ranks=measures.rank(pct=True,method="average").to_numpy()
             scores=ranks@np.asarray(PRESETS[profile.priority])
-            for r,score,front in zip(rows,scores,pareto_flags(rows)):
+            for r,score,front,rank_values in zip(rows,scores,pareto_flags(rows),ranks):
                 r["score"]=float(score);r["pareto"]=front
+                r["rank_components"]=dict(zip(["carbon","financial","capital"],map(float,rank_values)))
                 r["median_within_budget"]=profile.budget is None or r["capital"]["median"]<=profile.budget
             rows.sort(key=lambda r:(-r["score"],-r["support_companies"],r["initiative"]))
             for i,r in enumerate(rows,1):r["rank"]=i

@@ -2,3 +2,5 @@
 .mobile-toggle{display:none}.all-compare summary{font-weight:650;cursor:pointer}.compare-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.compare-selects label{display:block;font-size:12px;font-weight:650;margin-bottom:5px}.compare-selects>div{min-width:0}@media(max-width:900px){.js .profile-complete:not(.profile-open){display:none}.js .mobile-toggle{display:block;width:100%;margin-top:10px}.compare-selects{grid-template-columns:1fr}}
 
 .demo-banner{padding:10px 14px;border:1px solid #d5c39b;background:#fcf7e9;color:#624a1a;border-radius:8px;margin-bottom:16px;font-size:12px}.demo-banner strong{font-weight:750}
+
+.range-track{height:8px;border-radius:4px;background:#e2e8de;position:relative;margin:11px 4px 4px}.range-band{position:absolute;top:1px;height:6px;background:#86ad94;border-radius:4px;min-width:2px}.range-marker{position:absolute;top:-2px;width:3px;height:12px;border-radius:2px;background:#173b31;transform:translateX(-50%)}
