@@ -1,0 +1,17 @@
+document.documentElement.classList.add('js');
+const choices=JSON.parse(document.getElementById('choices').textContent);
+const industry=document.getElementById('industry'),geography=document.getElementById('geography');
+industry.addEventListener('change',()=>geography.replaceChildren(...choices[industry.value].map(v=>new Option(v,v))));
+const toggle=document.getElementById('profile-toggle');
+if(toggle){const form=document.getElementById('profile-form');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));form.classList.toggle('profile-open',!open);});}
+const metric=document.getElementById('mobile-metric');if(metric){const apply=()=>document.querySelectorAll('.compare-grid [data-metric]').forEach(el=>el.classList.toggle('metric-muted',metric.value!=='all'&&el.dataset.metric!==metric.value));metric.addEventListener('change',apply);apply();}
+const data=document.getElementById('map-data');
+if(data){
+ const points=JSON.parse(data.textContent),select=document.getElementById('inspect-choice'),nodes=[...document.querySelectorAll('.point')],add=document.getElementById('shortlist-add'),list=document.getElementById('shortlist-values'),status=document.getElementById('shortlist-status'),submit=document.getElementById('map-compare-button');
+ const selected=new Set();let current=0;
+ const fmt=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0}),carbon=new Intl.NumberFormat('en-GB',{minimumFractionDigits:1,maximumFractionDigits:1});
+ function updateShortlist(){list.replaceChildren();for(const i of selected){const hidden=document.createElement('input');hidden.type='hidden';hidden.name='selected';hidden.value=points[i].name;const chip=document.createElement('button');chip.type='button';chip.className='shortlist-item';chip.textContent=points[i].name+' ×';chip.setAttribute('aria-label','Remove '+points[i].name);chip.addEventListener('click',()=>{selected.delete(i);updateShortlist();add.focus();});list.append(hidden,chip);}status.textContent=selected.size+' of 3 selected';submit.disabled=selected.size<2;add.disabled=!selected.has(current)&&selected.size===3;add.textContent=selected.has(current)?'Remove from comparison':'Add to comparison';}
+ function inspect(i){current=i;const p=points[i];select.value=String(i);nodes.forEach((n,j)=>{n.classList.toggle('active',j===i);n.setAttribute('aria-pressed',String(j===i));});document.getElementById('inspect-rank').textContent='Rank '+p.rank+(p.front?' · Trade-off frontier':'');document.getElementById('inspect-name').textContent=p.name;document.getElementById('inspect-carbon').textContent=carbon.format(p.carbon);document.getElementById('inspect-capital').textContent='£'+fmt.format(p.capital);document.getElementById('inspect-financial').textContent='£'+fmt.format(p.financial);document.getElementById('inspect-support').textContent=fmt.format(p.support);updateShortlist();}
+ nodes.forEach((n,i)=>{n.addEventListener('click',()=>inspect(i));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(i);}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+nodes.length)%nodes.length;nodes[j].focus();inspect(j);}});});
+ select.addEventListener('change',()=>inspect(Number(select.value)));add.addEventListener('click',()=>{if(selected.has(current))selected.delete(current);else if(selected.size<3)selected.add(current);updateShortlist();});inspect(0);
+}

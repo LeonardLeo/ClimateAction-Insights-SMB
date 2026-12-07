@@ -19,6 +19,7 @@ def run():
             page.locator("#employees").fill("50")
             page.locator("#emissions").fill("100")
             page.get_by_role("button",name="Find initiatives").click()
+            page.get_by_role("link",name="Initiative directory").click()
             page.get_by_role("heading",name="Ranked initiatives").wait_for()
             assert page.locator("tbody tr").count()==6
             assert "Page 1 of" in page.locator(".pagination").inner_text()

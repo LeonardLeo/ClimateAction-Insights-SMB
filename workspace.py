@@ -35,11 +35,11 @@ def opportunity_map(rows):
     xl,xh,xs=bounds([r["capital"]["median"] for r in rows])
     yl,yh,ys=bounds([r["carbon"]["median"] for r in rows])
     x=lambda v:58+(v-xl)/(xh-xl)*692
-    y=lambda v:193-(v-yl)/(yh-yl)*167
+    y=lambda v:298-(v-yl)/(yh-yl)*270
     def ticks(lo,hi,step,pos):
         return [{"pos":pos(lo+i*step),"label":label(lo+i*step)} for i in range(round((hi-lo)/step)+1)]
     pts=[{"x":x(r["capital"]["median"]),"y":y(r["carbon"]["median"]),"name":r["initiative"],
-          "rank":r["rank"],"front":r["pareto"],"capital":r["capital"]["median"],"carbon":r["carbon"]["median"]} for r in rows]
+          "rank":r["rank"],"front":r["pareto"],"capital":r["capital"]["median"],"carbon":r["carbon"]["median"],"financial":r.get("financial",{}).get("median",0),"support":r.get("support_companies",0)} for r in rows]
     return {"points":pts,"xticks":ticks(xl,xh,xs,x),"yticks":ticks(yl,yh,ys,y)}
     
 def register_workspace(app,frame):
@@ -59,6 +59,8 @@ def register_workspace(app,frame):
                 "budget":args.get("budget",""),"support":args.get("support","5")}
         query=args.get("q","").strip()[:120]
         sort=args.get("sort","rank")
+        view=args.get("view","directory" if query or sort!="rank" or "page" in args else "map")
+        if view not in ("map","directory"):view="map"
         error=None; result=None; comparison=[]; rows=[]; page=1; pages=1; total=0
         searched="employees" in args
         try:
@@ -87,9 +89,11 @@ def register_workspace(app,frame):
             error=str(exc)
             result=None
         def page_url(n):
-            return url_for("workspace.index",**values,q=query,sort=sort,page=n)
+            return url_for("workspace.index",**values,q=query,sort=sort,page=n,view="directory")
+        def view_url(v):
+            return url_for("workspace.index",**values,q=query,sort=sort,page=page,view=v)
         return render_template("workspace.html",choices=choices,labels=labels,values=values,
             priorities=PRIORITIES,sorts=SORTS,query=query,sort=sort,error=error,result=result,
             comparison=comparison,rows=rows,page=page,pages=pages,total=total,page_url=page_url,
-            searched=searched,opportunity=opportunity_map(result["rows"]) if result and not comparison else None)
+            searched=searched,view=view,view_url=view_url,opportunity=opportunity_map(result["rows"]) if result and not comparison else None)
     app.register_blueprint(bp)

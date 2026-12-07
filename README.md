@@ -33,8 +33,8 @@ The local server binds to loopback. It does not upload records to a remote servi
 
 1. **Define the peer group.** Select industry, geography, employee count and emissions.
 2. **Set priorities.** Balance carbon, financial outcomes and lower capital cost, or emphasise one of the three. Set a capital budget and minimum evidence support if required.
-3. **Screen opportunities.** Search and sort the complete eligible initiative list in six-row pages. Budget screening uses recorded median capital costs; it does not change the relative ranks.
-4. **Compare alternatives.** Select two or three initiatives from any eligible result page. Examine weighted medians, the middle 50% of historical observations, negative financial outcome frequency, effective support and Pareto status.
+3. **Screen opportunities.** Inspect the interactive investment-versus-carbon map, then search and sort the complete eligible initiative list in six-row pages. Budget screening uses recorded median capital costs; it does not change the relative ranks.
+4. **Compare alternatives.** Shortlist two or three initiatives directly from the map, or select them from any eligible result page. Examine weighted medians, the middle 50% of historical observations, negative financial outcome frequency, effective support and Pareto status.
 5. **Interpret the trade-offs.** The priority score is explained through its component percentile ranks. A trade-off frontier marks initiatives not simultaneously dominated on the three outcome medians.
 
 ![Side-by-side comparison with historical ranges](docs/screenshots/comparison.jpg)

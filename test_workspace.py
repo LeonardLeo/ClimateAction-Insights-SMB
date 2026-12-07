@@ -47,5 +47,5 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(len(plot["points"]),2)
         self.assertEqual(plot["points"][0]["x"],plot["points"][1]["x"])
         self.assertGreater(plot["points"][0]["y"],plot["points"][1]["y"])
-        self.assertTrue(all(58<=p["x"]<=750 and 26<=p["y"]<=193 for p in plot["points"]))
+        self.assertTrue(all(58<=p["x"]<=750 and 28<=p["y"]<=298 for p in plot["points"]))
 if __name__=="__main__":unittest.main()
