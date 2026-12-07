@@ -63,9 +63,9 @@ The evaluation covered **24 cohorts, 120 distinct held-out companies and 2,437 m
 
 ![Relative error reduction by cohort size](docs/evaluation/similarity-weighting.svg)
 
-The strongest relative improvement appeared in the smaller cohorts, although absolute errors remain substantial. The sampled-company bootstrap differences were below zero in all three overall comparisons; those exploratory intervals are not external validation. Seventeen of the 24 cohort scenarios changed their top-ranked initiative under different priorities. Eligible results ranged from 9 to 33 per scenario; a £10,000 historical median-cost screen retained 3 to 23.
+Matching companies by size and emissions helped most in smaller peer groups. Across the full evaluation, error fell by 15–19%, although the remaining errors are substantial. Resampling the held-out companies supported this direction of improvement; it does not establish performance on a new dataset. Changing the decision priority changed the leading initiative in 17 of 24 scenarios. A £10,000 median-cost screen retained between 3 and 23 alternatives.
 
-The held-company observations fell inside the weighted historical middle-50% interval in 67.5%, 69.7% and 86.2% of matched carbon, financial and capital outcomes respectively. Discrete and repeated outcomes can increase containment; the intervals are descriptive, not calibrated prediction intervals. The aggregate [recorded report](docs/evaluation/decision-audit.json) includes cohort-size breakdowns and the bootstrap estimates.
+For carbon, financial savings and capital cost, respectively, 67.5%, 69.7% and 86.2% of the held-out outcomes fell within the historical middle-50% range. Repeated or discrete values can make these percentages higher. The ranges describe past observations, not guaranteed future outcomes. The aggregate [recorded report](docs/evaluation/decision-audit.json) includes cohort-size breakdowns and the bootstrap estimates.
 
 ### Regression investigation
 
@@ -96,9 +96,11 @@ The two original-data audit scripts require the original Parquet at `data/compan
 
 ```bash
 python render_decision_report.py --input docs/evaluation/decision-audit.json
+python render_regression_report.py
+python -m unittest -v test_figures
 ```
 
-Browser validation uses Chromium and Playwright. Tests cover interactive point inspection, keyboard selection, map shortlisting, directory search and pagination, cross-page comparison, budget filtering, responsive layouts, error states and standalone package execution. The [validation results](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47847980374) include 23 automated tests and four automated accessibility checks.
+Browser validation uses Chromium and Playwright. Tests cover interactive point inspection, keyboard selection, map shortlisting, directory search and pagination, cross-page comparison, budget filtering, responsive layouts, error states and standalone package execution. The [validation results](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47848823657) include 24 automated tests and four automated accessibility checks.
 
 ## Repository structure
 
