@@ -40,10 +40,13 @@ def run():
             page.get_by_role("heading",name="Ranked initiatives").wait_for()
             assert page.locator("tbody tr").count()==6
             assert "Page 1 of 2" in page.locator(".pagination").inner_text()
+            assert page.locator(".opportunity-svg .point").count()==9
+            assert page.locator(".opportunity").is_visible()
             audit_accessibility(page,"desktop-results")
             page.keyboard.press("Tab")
             assert page.evaluate("document.activeElement !== document.body")
             shot(page,"desktop")
+            page.screenshot(path="results-validation/workspace/desktop-viewport.png",full_page=False)
             page.get_by_role("link",name="Next").click()
             assert page.locator("tbody tr").count()==3
             page.get_by_role("link",name="Previous").click()
@@ -93,6 +96,7 @@ def run():
             assert page.locator("#profile-form").is_visible()
             page.get_by_role("button",name="Edit profile & preferences").click()
             audit_accessibility(page,"mobile-results")
+            assert page.locator(".opportunity-svg .point").count()==3
             shot(page,"mobile")
             page.set_viewport_size({"width":320,"height":720})
             assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
