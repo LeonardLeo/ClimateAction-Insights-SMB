@@ -1,0 +1,21 @@
+{
+  "evaluation_rows": 115823,
+  "evaluation_companies": 5581,
+  "models": [
+    {
+      "name": "Median baseline",
+      "carbon": -0.0605,
+      "financial": -0.0157
+    },
+    {
+      "name": "Ridge",
+      "carbon": 0.37,
+      "financial": 0.3146
+    },
+    {
+      "name": "Numeric boosting",
+      "carbon": 0.2308,
+      "financial": 0.0486
+    }
+  ]
+}

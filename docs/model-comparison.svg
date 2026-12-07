@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" role="img" aria-labelledby="title"><title id="title">Company-disjoint savings model comparison</title><rect width="820" height="365" fill="#f6f3ed"/><g font-family="Arial,sans-serif" fill="#20252e"><text x="26" y="34" font-size="25" font-family="Georgia,serif">Model fit on unseen companies</text><text x="26" y="58" font-size="15" fill="#62616a">R² on company-disjoint evaluation partition · 115,823 records</text><path d="M322.6 78V325" stroke="#9d9991" stroke-width="1"/><text x="26" y="102" font-size="13">Carbon · median</text><rect x="294.165" y="85" width="28.435" height="24" fill="#777788"/><text x="286.165" y="102" text-anchor="end" font-size="14">-0.0605</text><text x="26" y="142" font-size="13">Carbon · ridge</text><rect x="322.6" y="125" width="173.9" height="24" fill="#263cba"/><text x="504.5" y="142" text-anchor="start" font-size="14">0.3700</text><text x="26" y="182" font-size="13">Carbon · boosting</text><rect x="322.6" y="165" width="108.476" height="24" fill="#777788"/><text x="439.076" y="182" text-anchor="start" font-size="14">0.2308</text><text x="26" y="222" font-size="13">Financial · median</text><rect x="315.221" y="205" width="7.379" height="24" fill="#777788"/><text x="307.221" y="222" text-anchor="end" font-size="14">-0.0157</text><text x="26" y="262" font-size="13">Financial · ridge</text><rect x="322.6" y="245" width="147.862" height="24" fill="#263cba"/><text x="478.462" y="262" text-anchor="start" font-size="14">0.3146</text><text x="26" y="302" font-size="13">Financial · boosting</text><rect x="322.6" y="285" width="22.842" height="24" fill="#777788"/><text x="353.442" y="302" text-anchor="start" font-size="14">0.0486</text><text x="26" y="346" font-size="14" fill="#62616a">Higher R² is better; negative scores are worse than the evaluation-mean reference.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 435" role="img" aria-labelledby="title desc">
+<title id="title">Model fit on companies excluded from training</title>
+<desc id="desc">R squared for three models, compared across carbon and financial savings. Negative scores are below the evaluation-mean reference.</desc>
+<rect width="880" height="435" fill="#f6f3ed"/>
+<g font-family="Arial,sans-serif" fill="#20252e">
+<text x="28" y="38" font-family="Georgia,serif" font-size="27">Model fit on unseen companies</text>
+<text x="28" y="64" font-size="15">Held-out R² · 115,823 observations from 5,581 companies</text>
+<line x1="210.0" x2="210.0" y1="99" y2="365" stroke="#d5d0c7"/>
+<text x="210.0" y="387" font-size="13" text-anchor="middle">-0.1</text>
+<line x1="327.0" x2="327.0" y1="99" y2="365" stroke="#20252e"/>
+<text x="327.0" y="387" font-size="13" text-anchor="middle">0.0</text>
+<line x1="444.0" x2="444.0" y1="99" y2="365" stroke="#d5d0c7"/>
+<text x="444.0" y="387" font-size="13" text-anchor="middle">0.1</text>
+<line x1="561.0" x2="561.0" y1="99" y2="365" stroke="#d5d0c7"/>
+<text x="561.0" y="387" font-size="13" text-anchor="middle">0.2</text>
+<line x1="678.0" x2="678.0" y1="99" y2="365" stroke="#d5d0c7"/>
+<text x="678.0" y="387" font-size="13" text-anchor="middle">0.3</text>
+<line x1="795.0" x2="795.0" y1="99" y2="365" stroke="#d5d0c7"/>
+<text x="795.0" y="387" font-size="13" text-anchor="middle">0.4</text>
+<text x="28" y="105" font-size="16" font-weight="bold">Carbon savings</text>
+<text x="28" y="133" font-size="14">Median baseline</text>
+<rect x="256.2" y="117" width="70.8" height="22" fill="#ac4624"/>
+<text x="249.2" y="133" font-size="14" text-anchor="end">-0.0605</text>
+<text x="28" y="168" font-size="14">Ridge</text>
+<rect x="327.0" y="152" width="432.9" height="22" fill="#263cba"/>
+<text x="766.9" y="168" font-size="14" text-anchor="start">0.3700</text>
+<text x="28" y="203" font-size="14">Numeric boosting</text>
+<rect x="327.0" y="187" width="270.0" height="22" fill="#777788"/>
+<text x="604.0" y="203" font-size="14" text-anchor="start">0.2308</text>
+<text x="28" y="245" font-size="16" font-weight="bold">Financial savings</text>
+<text x="28" y="273" font-size="14">Median baseline</text>
+<rect x="308.6" y="257" width="18.4" height="22" fill="#ac4624"/>
+<text x="301.6" y="273" font-size="14" text-anchor="end">-0.0157</text>
+<text x="28" y="308" font-size="14">Ridge</text>
+<rect x="327.0" y="292" width="368.1" height="22" fill="#263cba"/>
+<text x="702.1" y="308" font-size="14" text-anchor="start">0.3146</text>
+<text x="28" y="343" font-size="14">Numeric boosting</text>
+<rect x="327.0" y="327" width="56.9" height="22" fill="#777788"/>
+<text x="390.9" y="343" font-size="14" text-anchor="start">0.0486</text>
+<text x="28" y="416" font-size="13" fill="#62616a">Higher R² is better. Below zero means worse than the evaluation-mean reference.</text></g></svg>

@@ -96,6 +96,8 @@ The two original-data audit scripts require the original Parquet at `data/compan
 
 ```bash
 python render_decision_report.py --input docs/evaluation/decision-audit.json
+python render_regression_report.py
+python -m unittest -v test_figures
 ```
 
 Browser validation uses Chromium and Playwright. Tests cover interactive point inspection, keyboard selection, map shortlisting, directory search and pagination, cross-page comparison, budget filtering, responsive layouts, error states and standalone package execution. The [validation results](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47848823657) include 24 automated tests and four automated accessibility checks.

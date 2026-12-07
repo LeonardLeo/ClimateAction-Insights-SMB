@@ -1,0 +1,28 @@
+name: Validate analytical figures
+on:
+  push:
+    branches: [main, 'portfolio/**']
+    paths: ['docs/**', 'render_*report.py', 'test_figures.py', '.github/workflows/figures.yml']
+  pull_request:
+    paths: ['docs/**', 'render_*report.py', 'test_figures.py']
+permissions:
+  contents: read
+jobs:
+  figures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest -v test_figures
+      - run: pip install cairosvg==2.7.1
+      - run: |
+          python - <<'PY'
+          import base64,cairosvg
+          from pathlib import Path
+          for name in ['docs/evaluation/similarity-weighting.svg','docs/model-comparison.svg']:
+              png=cairosvg.svg2png(url=name,output_width=1100)
+              b=base64.b64encode(png).decode()
+              for i in range(0,len(b),6000): print(f"FIGURE_{Path(name).stem}_{i//6000} "+b[i:i+6000])
+          PY
