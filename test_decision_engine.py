@@ -77,7 +77,7 @@ class DecisionTests(unittest.TestCase):
             with self.assertRaises(ValueError):profile(**kw)
         with self.assertRaises(ValueError):EvidenceIndex(fixture()).compare(profile(geography="Unknown"))
     def test_effective_support_suppression(self):
-        f=fixture()
+        f=fixture().astype({"employees":float,"emissions_t_CO2e":float})
         f.loc[f[GROUP]!=0,"employees"]=1e30
         f.loc[f[GROUP]!=0,"emissions_t_CO2e"]=1e30
         f.loc[f[GROUP]==0,"employees"]=50
