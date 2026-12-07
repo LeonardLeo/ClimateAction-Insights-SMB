@@ -2,10 +2,10 @@
 
 Repository name: ClimateAction-Insights-SMB
 
-Description: Climate initiative decision-support prototype combining company-disjoint savings modelling, aggregate peer recommendations, a local web explorer and Power BI visual analytics.
+Description: A climate decision-support workspace for SMBs to screen carbon-reduction initiatives, compare historical savings and capital costs, test budget and priority scenarios, and assess the strength and variation of company-level peer evidence.
 
-Website: Existing Power BI link in README; validate live access before entering.
+Website: Leave blank until a live application or the existing dashboard has been verified.
 
-Topics: python, climate-data, sustainability, carbon-emissions, machine-learning, regression, decision-support, power-bi, flask, data-analysis, recommendation-system
+Topics: python flask climate-tech sustainability decision-support carbon-emissions climate-data data-analytics recommender-system statistical-analysis machine-learning power-bi pareto-analysis
 
 Include in the home page: Releases — No; Deployments — No; Packages — No.

@@ -6,7 +6,7 @@ from flask import Flask,render_template,request,Response
 import pandas as pd
 from climate_validation import SOURCE,load_frame,peer_evidence,GROUP,COHORT,CARBON,FINANCIAL,CAPEX
 
-def create_app(frame=None):
+def create_app(frame=None, *, demo_mode=False):
     frame=load_frame(SOURCE) if frame is None else frame
     cohorts=frame.dropna(subset=[GROUP,*COHORT]).groupby(COHORT,observed=True)[GROUP].nunique()
     choices={}
@@ -17,6 +17,7 @@ def create_app(frame=None):
     if not choices:raise ValueError("No eligible peer cohorts")
     app=Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"]=8192
+    app.config["DEMO_MODE"]=demo_mode
 
     @app.get("/")
     def index():
@@ -37,10 +38,21 @@ def create_app(frame=None):
         return render_template("climate.html",choices=choices,labels=labels,industry=industry,geography=geography,
                                employees=employees,emissions=emissions,rows=rows,error=error,searched=searched,
                                n_companies=int(cohorts.get((industry,geography),0)))
+    from workspace import register_workspace
+    register_workspace(app,frame)
     return app
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data",type=Path,default=SOURCE)
+    source=parser.add_mutually_exclusive_group()
+    source.add_argument("--data",type=Path)
+    source.add_argument("--demo",action="store_true",help="Run with invented sample records; no source file needed.")
+    parser.add_argument("--port",type=int,default=8060)
     args=parser.parse_args()
-    create_app(load_frame(args.data)).run(host="127.0.0.1",port=8060,debug=False)
+    if args.demo:
+        from demo_data import demo
+        frame=demo()
+    else:
+        frame=load_frame(args.data or SOURCE)
+    print(f"Open http://127.0.0.1:{args.port}/workspace")
+    create_app(frame,demo_mode=args.demo).run(host="127.0.0.1",port=args.port,debug=False)
