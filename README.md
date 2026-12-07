@@ -115,7 +115,7 @@ Browser validation uses Chromium and Playwright. Tests cover interactive point i
 | `templates/`, `static/` | Responsive interface |
 | `docs/` | Screenshots and aggregate evaluation evidence |
 
-The [Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb) and original `smb_data_analysis/dashboard.pbix` provide complementary exploratory visual analytics. They are retained separately from the Python application.
+The [Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb) and `smb_data_analysis/dashboard.pbix` provide complementary exploratory visual analytics.
 
 ## Scope and data considerations
 
