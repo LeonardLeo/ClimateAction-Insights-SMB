@@ -10,21 +10,7 @@ from climate_app import create_app
 from climate_validation import GROUP,CARBON,FINANCIAL,CAPEX
 import pandas as pd, numpy as np, base64
 
-def demo():
-    rng=np.random.default_rng(42)
-    scenarios=[("LED lighting retrofit",8,4200,6000),("Heat recovery",21,7800,18000),
-        ("Electric fleet transition",35,12000,52000),("Building insulation",17,5300,23000),
-        ("Compressed air optimisation",13,6100,9000),("Solar photovoltaic system",29,9900,35000),
-        ("Smart energy controls",11,4900,7500),("High-efficiency motors",15,7100,14000),
-        ("Process heat electrification",45,3000,73000)]
-    rows=[]
-    for i in range(42):
-        for j,(name,c,f,k) in enumerate(scenarios):
-            if (i+j)%7==0:continue
-            rows.append({GROUP:i,"industry_name":"Manufacturing (illustrative)","geography_name":"Example region",
-                "initiative_name":name,"employees":20+i*3,"emissions_t_CO2e":25+i*4,
-                CARBON:float(c*rng.uniform(.5,1.6)),FINANCIAL:float(f*rng.uniform(-.3,1.7)),CAPEX:float(k*rng.uniform(.65,1.35))})
-    return pd.DataFrame(rows)
+from demo_data import demo
 
 def shot(page,name):
     out=Path("results-validation/workspace");out.mkdir(parents=True,exist_ok=True)
@@ -34,12 +20,13 @@ def shot(page,name):
     for i in range(0,len(encoded),6000):print(f"WORKSPACE_{name}_{i//6000} "+encoded[i:i+6000],flush=True)
 
 def run():
-    server=make_server("127.0.0.1",8062,create_app(demo()))
+    server=make_server("127.0.0.1",8062,create_app(demo(),demo_mode=True))
     Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(); page=browser.new_page(viewport={"width":1440,"height":1000})
             page.goto("http://127.0.0.1:8062/workspace")
+            assert page.get_by_text("Illustrative demo data",exact=False).is_visible()
             page.get_by_role("button",name="Find initiatives").click()
             page.get_by_role("heading",name="Ranked initiatives").wait_for()
             assert page.locator("tbody tr").count()==6
@@ -78,6 +65,9 @@ def run():
             assert page.locator("#profile-form").is_visible()
             page.get_by_role("button",name="Edit profile & preferences").click()
             shot(page,"mobile")
+            page.set_viewport_size({"width":320,"height":720})
+            assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+            assert page.locator("tbody tr").count()==3
             browser.close()
     finally:server.shutdown()
     print("WORKSPACE_BROWSER_PASS")
