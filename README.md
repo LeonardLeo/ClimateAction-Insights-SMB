@@ -39,7 +39,7 @@ The local server binds to loopback. It does not upload records to a remote servi
 
 ![Side-by-side comparison with historical ranges](docs/screenshots/comparison.jpg)
 
-[Mobile results](docs/screenshots/mobile.jpg)
+[Mobile results](docs/screenshots/mobile.jpg) · [Focused mobile comparison](docs/screenshots/mobile-comparison.jpg)
 
 ## Evidence engine
 
