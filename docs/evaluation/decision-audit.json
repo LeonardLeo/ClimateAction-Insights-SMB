@@ -1,0 +1,434 @@
+{
+  "index_build_seconds": 0.904,
+  "cohort_cases": [
+    {
+      "stratum": "small",
+      "cohort_companies": 11,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 3,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": true,
+      "seconds": 0.0381
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 6,
+      "eligible": 9,
+      "suppressed": {
+        "insufficient_joint_support": 8,
+        "low_effective_support": 0
+      },
+      "within_budget": 4,
+      "priority_changes_top": true,
+      "seconds": 0.0343
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 9,
+      "eligible": 16,
+      "suppressed": {
+        "insufficient_joint_support": 4,
+        "low_effective_support": 0
+      },
+      "within_budget": 7,
+      "priority_changes_top": true,
+      "seconds": 0.0375
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 8,
+      "eligible": 10,
+      "suppressed": {
+        "insufficient_joint_support": 4,
+        "low_effective_support": 0
+      },
+      "within_budget": 3,
+      "priority_changes_top": true,
+      "seconds": 0.0347
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 21,
+      "eligible": 27,
+      "suppressed": {
+        "insufficient_joint_support": 4,
+        "low_effective_support": 0
+      },
+      "within_budget": 21,
+      "priority_changes_top": false,
+      "seconds": 0.0433
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 6,
+      "eligible": 24,
+      "suppressed": {
+        "insufficient_joint_support": 6,
+        "low_effective_support": 0
+      },
+      "within_budget": 19,
+      "priority_changes_top": false,
+      "seconds": 0.0421
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 12,
+      "eligible": 30,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 21,
+      "priority_changes_top": true,
+      "seconds": 0.0447
+    },
+    {
+      "stratum": "small",
+      "cohort_companies": 6,
+      "eligible": 30,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 21,
+      "priority_changes_top": true,
+      "seconds": 0.0436
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 25,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 3,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": false,
+      "seconds": 0.038
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 43,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 4,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": false,
+      "seconds": 0.0387
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 31,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": true,
+      "seconds": 0.0384
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 28,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": false,
+      "seconds": 0.0374
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 27,
+      "eligible": 32,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 23,
+      "priority_changes_top": true,
+      "seconds": 0.0472
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 42,
+      "eligible": 31,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 22,
+      "priority_changes_top": true,
+      "seconds": 0.0462
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 41,
+      "eligible": 30,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 21,
+      "priority_changes_top": true,
+      "seconds": 0.0454
+    },
+    {
+      "stratum": "medium",
+      "cohort_companies": 26,
+      "eligible": 26,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 20,
+      "priority_changes_top": false,
+      "seconds": 0.0415
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 101,
+      "eligible": 20,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 10,
+      "priority_changes_top": true,
+      "seconds": 0.0387
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 121,
+      "eligible": 17,
+      "suppressed": {
+        "insufficient_joint_support": 2,
+        "low_effective_support": 0
+      },
+      "within_budget": 8,
+      "priority_changes_top": false,
+      "seconds": 0.037
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 154,
+      "eligible": 33,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 23,
+      "priority_changes_top": true,
+      "seconds": 0.0465
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 310,
+      "eligible": 27,
+      "suppressed": {
+        "insufficient_joint_support": 2,
+        "low_effective_support": 0
+      },
+      "within_budget": 19,
+      "priority_changes_top": true,
+      "seconds": 0.0436
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 305,
+      "eligible": 31,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 22,
+      "priority_changes_top": true,
+      "seconds": 0.0467
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 257,
+      "eligible": 31,
+      "suppressed": {
+        "insufficient_joint_support": 2,
+        "low_effective_support": 0
+      },
+      "within_budget": 22,
+      "priority_changes_top": true,
+      "seconds": 0.046
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 269,
+      "eligible": 32,
+      "suppressed": {
+        "insufficient_joint_support": 0,
+        "low_effective_support": 0
+      },
+      "within_budget": 22,
+      "priority_changes_top": true,
+      "seconds": 0.0451
+    },
+    {
+      "stratum": "large",
+      "cohort_companies": 210,
+      "eligible": 32,
+      "suppressed": {
+        "insufficient_joint_support": 1,
+        "low_effective_support": 0
+      },
+      "within_budget": 22,
+      "priority_changes_top": true,
+      "seconds": 0.0532
+    }
+  ],
+  "held_company_attempts": 120,
+  "unique_held_companies": 120,
+  "overall": {
+    "matched_outcomes": 2437,
+    "companies": 120,
+    "carbon": {
+      "company_balanced_weighted_mae": 475.79208293264776,
+      "company_balanced_unweighted_mae": 583.77759160862,
+      "weighted_minus_unweighted_mae": -107.98550867597227,
+      "bootstrap_difference_95_percentile": [
+        -157.8156848630314,
+        -63.83686334005068
+      ],
+      "historical_iqr_containment": 0.6750102585145671
+    },
+    "financial": {
+      "company_balanced_weighted_mae": 61082.948633662556,
+      "company_balanced_unweighted_mae": 71837.40093337157,
+      "weighted_minus_unweighted_mae": -10754.452299708997,
+      "bootstrap_difference_95_percentile": [
+        -17588.2896340807,
+        -5612.410696383555
+      ],
+      "historical_iqr_containment": 0.697168649979483
+    },
+    "capital": {
+      "company_balanced_weighted_mae": 394327.1489099808,
+      "company_balanced_unweighted_mae": 464268.70531375025,
+      "weighted_minus_unweighted_mae": -69941.55640376944,
+      "bootstrap_difference_95_percentile": [
+        -130288.07065936681,
+        -24497.312742782113
+      ],
+      "historical_iqr_containment": 0.8621255642183012
+    }
+  },
+  "by_cohort_size": {
+    "small": {
+      "matched_outcomes": 614,
+      "companies": 40,
+      "carbon": {
+        "company_balanced_weighted_mae": 126.30138728799632,
+        "company_balanced_unweighted_mae": 267.691669898907,
+        "weighted_minus_unweighted_mae": -141.39028261091067,
+        "bootstrap_difference_95_percentile": [
+          -230.63186247423477,
+          -59.11509294174434
+        ],
+        "historical_iqr_containment": 0.6905537459283387
+      },
+      "financial": {
+        "company_balanced_weighted_mae": 22241.166202064516,
+        "company_balanced_unweighted_mae": 35413.74326196096,
+        "weighted_minus_unweighted_mae": -13172.577059896448,
+        "bootstrap_difference_95_percentile": [
+          -23392.325522301224,
+          -5399.026374119992
+        ],
+        "historical_iqr_containment": 0.7247557003257329
+      },
+      "capital": {
+        "company_balanced_weighted_mae": 143230.54526986642,
+        "company_balanced_unweighted_mae": 200097.11573105774,
+        "weighted_minus_unweighted_mae": -56866.570461191295,
+        "bootstrap_difference_95_percentile": [
+          -111181.96218576611,
+          -16277.569016189345
+        ],
+        "historical_iqr_containment": 0.8599348534201955
+      }
+    },
+    "medium": {
+      "matched_outcomes": 874,
+      "companies": 40,
+      "carbon": {
+        "company_balanced_weighted_mae": 673.8332806616329,
+        "company_balanced_unweighted_mae": 775.8458090552323,
+        "weighted_minus_unweighted_mae": -102.01252839359941,
+        "bootstrap_difference_95_percentile": [
+          -213.22870671431795,
+          -17.174544015766234
+        ],
+        "historical_iqr_containment": 0.6601830663615561
+      },
+      "financial": {
+        "company_balanced_weighted_mae": 78964.55410412204,
+        "company_balanced_unweighted_mae": 92485.82498302923,
+        "weighted_minus_unweighted_mae": -13521.270878907182,
+        "bootstrap_difference_95_percentile": [
+          -30125.46392438871,
+          -1722.2294573748354
+        ],
+        "historical_iqr_containment": 0.6601830663615561
+      },
+      "capital": {
+        "company_balanced_weighted_mae": 624791.5119028997,
+        "company_balanced_unweighted_mae": 761206.9721344651,
+        "weighted_minus_unweighted_mae": -136415.46023156558,
+        "bootstrap_difference_95_percentile": [
+          -308717.89560338797,
+          -3822.905999916595
+        ],
+        "historical_iqr_containment": 0.8604118993135011
+      }
+    },
+    "large": {
+      "matched_outcomes": 949,
+      "companies": 40,
+      "carbon": {
+        "company_balanced_weighted_mae": 627.2415808483141,
+        "company_balanced_unweighted_mae": 707.7952958717209,
+        "weighted_minus_unweighted_mae": -80.55371502340672,
+        "bootstrap_difference_95_percentile": [
+          -135.07991090247612,
+          -33.47745956776965
+        ],
+        "historical_iqr_containment": 0.678609062170706
+      },
+      "financial": {
+        "company_balanced_weighted_mae": 82043.12559480112,
+        "company_balanced_unweighted_mae": 87612.63455512449,
+        "weighted_minus_unweighted_mae": -5569.508960323367,
+        "bootstrap_difference_95_percentile": [
+          -8490.551409926724,
+          -3242.5455678584226
+        ],
+        "historical_iqr_containment": 0.7133825079030558
+      },
+      "capital": {
+        "company_balanced_weighted_mae": 414959.38955717615,
+        "company_balanced_unweighted_mae": 431502.02807572763,
+        "weighted_minus_unweighted_mae": -16542.638518551434,
+        "bootstrap_difference_95_percentile": [
+          -28322.98520892543,
+          -7487.424983624868
+        ],
+        "historical_iqr_containment": 0.8651211801896733
+      }
+    }
+  },
+  "interpretation": "Exploratory retrospective diagnostic; company-balanced errors on matched outcomes only. Weighted and unweighted medians use the same inverse empirical CDF. Bootstrap intervals describe sampled-company variation, not external generalisation. IQR containment is descriptive, not calibrated predictive coverage."
+}

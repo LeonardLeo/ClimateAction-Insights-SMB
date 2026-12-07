@@ -1,57 +1,120 @@
 # ClimateAction Insights for SMBs
 
-A data analytics and decision-support project for exploring carbon-reduction initiatives, company characteristics and recorded financial and carbon savings. The original work includes exploratory analysis, regression models, a Power BI dashboard and a prototype recommendation workflow.
+**An evidence-led workspace for deciding which carbon-reduction initiatives deserve a closer look.**
 
-## Explore the existing dashboard
+Small businesses often have to balance competing priorities: reducing emissions, controlling capital expenditure and protecting financial performance. ClimateAction Insights brings those considerations together in one local analytical workspace. It uses historical company and initiative records to compare plausible alternatives, explain the ranking and show how widely recorded outcomes vary.
 
-[Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb). The local Power BI file is `smb_data_analysis/dashboard.pbix`. The archived exploratory charts are in `eda/` and `product/figure/`.
+The project combines a Python evidence engine, a responsive Flask application and complementary Power BI visual analytics. Its core purpose is initiative screening; an individual business case still requires site-specific information, supplier quotations and engineering assessment.
 
-![Original initiative category overview](product/figure/initiative_categories_overview.png)
+![Initiative workspace — illustrative demo](docs/screenshots/workspace.jpg)
 
-## Validating the Python workflow
+*Actual browser screenshot using the bundled illustrative dataset. The figures in this screenshot are invented; the separate evaluation below uses the original analytical dataset.*
 
-The new `climate_validation.py` reads the original `data/company_initiatives.parquet` directly rather than relying on precomputed intermediate datasets. It validates the expected schema, records missing data and negative outcomes, and separates the exploratory recommendation procedure from model evaluation.
+## Explore the application
 
-For each savings target, the model comparison splits by company identifier, not by individual initiative row, preventing a company's records from appearing in both training and evaluation partitions. The predictors are restricted to declared profile and initiative descriptors; the other savings target, return-on-investment measures and payback calculations are excluded. A median baseline, regularised linear model with categorical encoding and a numeric gradient boosting model are evaluated on the same company-disjoint split for each target.
-
-The aggregate peer-evidence function compares initiatives within a selected industry/geography cohort. Repeated records from one company are reduced to one contribution per initiative. Similarity weights vary with each company's size and emissions rather than applying a constant multiplier to the whole cohort. Results with fewer than five contributing companies per reported outcome are suppressed. The ranking uses relative carbon (40%), financial (40%) and capital expenditure (20%) percentile scores; the weights are explicit design choices, not learned optimal weights.
-
-## Local decision-support application
-
-Launch `python climate_app.py` after installing the validation dependencies, then open http://127.0.0.1:8060. Select an industry, geography, company size and emissions profile to compare eligible initiatives. The local application reports historical weighted peer medians, contributing-company counts and the explicit relative ranking. It does not expose raw company records or send input to an external service. It is not intended for public hosting with the underlying dataset.
-
-The [browser verification](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47708136679) passed six automated tests and exercised the original-data company-profile form at desktop and mobile widths. The selected information and communication cohort in the City of London contained 310 company IDs; the example returned five supported initiatives. The screenshot evidence is included with the workflow artifacts.
-
-A code-only application ZIP can be built using `python package_app.py`. Run the extracted application with `python climate_app.py --data /path/to/company_initiatives.parquet`. The package intentionally does not redistribute the original company data, Power BI files or historical saved models.
-
-## Run
+Use Python 3.11 in a virtual environment:
 
 ```bash
 python -m pip install -r requirements-validation.txt
-python -m unittest -v test_climate_validation test_climate_app
-python climate_validation.py
+python climate_app.py --demo
 ```
 
-The new audit and evaluation report is saved as `results-validation/validation.json`. No company identifiers or individual company records are exported by the new validation script. The original source scripts and historical trained models remain in their existing folders.
+Open **http://127.0.0.1:8060/workspace**. The demo includes 42 fictional company profiles and nine initiative types, and does not require the original dataset.
 
-## Verified results
+For an authorised local copy of the original Parquet file:
 
-The original Parquet source contains 580,705 initiative records from 27,905 distinct company IDs. None of the selected analytical columns were missing after validation; 74,385 records had negative financial savings, which were retained. The company-disjoint split covered 464,882 training rows from 22,324 companies and 115,823 evaluation rows from 5,581 companies, with no company overlap.
+```bash
+python climate_app.py --data /path/to/company_initiatives.parquet
+```
+
+The local server binds to loopback. It does not upload records to a remote service. Profile inputs travel in local GET requests and may remain in browser history or server logs; do not enter confidential identifiers or expose this development server publicly.
+
+## From business profile to decision
+
+1. **Define the peer group.** Select industry, geography, employee count and emissions.
+2. **Set priorities.** Balance carbon, financial outcomes and lower capital cost, or emphasise one of the three. Set a capital budget and minimum evidence support if required.
+3. **Screen opportunities.** Search and sort the complete eligible initiative list in six-row pages. Budget screening uses recorded median capital costs; it does not change the relative ranks.
+4. **Compare alternatives.** Select two or three initiatives from any eligible result page. Examine weighted medians, the middle 50% of historical observations, negative financial outcome frequency, effective support and Pareto status.
+5. **Interpret the trade-offs.** The priority score is explained through its component percentile ranks. A trade-off frontier marks initiatives not simultaneously dominated on the three outcome medians.
+
+![Side-by-side comparison with historical ranges](docs/screenshots/comparison.jpg)
+
+[Mobile results](docs/screenshots/mobile.jpg)
+
+## Evidence engine
+
+The original Parquet contains 580,705 initiative observations associated with 27,905 company IDs. Each industry/geography cohort is preaggregated to one company profile and one outcome summary per company and initiative. Multiple rows for the same company do not increase its contribution count. All three reported outcomes for an initiative use the same complete contributor set; the contributor sets may differ between initiatives.
+
+Similarity weights are calculated from absolute differences in log-transformed employee count and emissions. The weighted empirical distribution gives the median and 25th–75th percentiles. Effective weighted support is calculated as (sum of weights)² / sum of squared weights. An initiative requires at least five jointly complete contributors and effective support of at least three; users can raise the count requirement.
+
+The default priority weights are 40% carbon, 40% financial and 20% lower capital. Carbon-first, financial-first and capital-first presets use different declared weights. Percentile ranks are calculated across all eligible alternatives before budget screening. The result is a relative screening score, not a predicted probability or an optimised investment return.
+
+## Does similarity weighting help?
+
+The [original-data retrospective diagnostic](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47841222622) samples eight cohorts from each of three size bands and up to five companies per cohort. Each selected company is withheld from the peer calculations. The weighted and unweighted comparators use the same inverse empirical-CDF median convention, and error is first averaged within company before averaging across companies.
+
+The evaluation covered **24 cohorts, 120 distinct held-out companies and 2,437 matched company–initiative outcomes**.
+
+| Outcome | Unweighted MAE | Weighted MAE | Relative reduction |
+| --- | ---: | ---: | ---: |
+| Carbon savings (tCO₂e) | 583.78 | 475.79 | 18.5% |
+| Financial savings (£) | 71,837.40 | 61,082.95 | 15.0% |
+| Capital expenditure (£) | 464,268.71 | 394,327.15 | 15.1% |
+
+![Relative error reduction by cohort size](docs/evaluation/similarity-weighting.svg)
+
+The strongest relative improvement appeared in the smaller cohorts, although absolute errors remain substantial. The sampled-company bootstrap differences were below zero in all three overall comparisons; those exploratory intervals are not external validation. Seventeen of the 24 cohort scenarios changed their top-ranked initiative under different priorities. Eligible results ranged from 9 to 33 per scenario; a £10,000 historical median-cost screen retained 3 to 23.
+
+The held-company observations fell inside the weighted historical middle-50% interval in 67.5%, 69.7% and 86.2% of matched carbon, financial and capital outcomes respectively. Discrete and repeated outcomes can increase containment; the intervals are descriptive, not calibrated prediction intervals. The aggregate [recorded report](docs/evaluation/decision-audit.json) includes cohort-size breakdowns and the bootstrap estimates.
+
+### Regression investigation
+
+A separate company-disjoint regression experiment compares a median baseline, a regularised profile/initiative model and numeric gradient boosting. Its evaluation partition contains 115,823 observations from 5,581 companies, with no company overlap with training.
 
 | Model | Carbon R² | Carbon MAE (tCO₂e) | Financial R² | Financial MAE (£) |
 | --- | ---: | ---: | ---: | ---: |
-| Median baseline | −0.0605 | 480.35 | −0.0157 | 57,264.13 |
+| Median baseline | -0.0605 | 480.35 | -0.0157 | 57,264.13 |
 | Ridge, profile and initiative descriptors | 0.3700 | 492.95 | 0.3146 | 56,401.00 |
 | Numeric gradient boosting | 0.2308 | 601.30 | 0.0486 | 69,028.75 |
 
-![Company-disjoint regression comparison](docs/model-comparison.svg)
+![Company-disjoint model comparison](docs/model-comparison.svg)
 
-The ridge specification explains more variance than the alternatives, but its carbon MAE is worse than the median baseline. The evaluation therefore does not support presenting the model as a generally reliable company-specific savings forecast. The company-disjoint partition is internal to the existing corpus, not an external dataset.
+The ridge model explains more variance but does not improve carbon MAE against the median. These experiments do not establish accurate prospective company-specific forecasts; the workspace uses historical peer evidence rather than displaying model-generated savings promises.
 
-The [recorded validation](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47703473599) passed four automated tests and returned a five-initiative aggregate example from a cohort of 310 companies. Each reported outcome met the minimum support rule; no company identifier or individual record is included in the exported report.
+## Reproduce and validate
 
-## Interpretation
+```bash
+python -m unittest -v test_climate_validation test_climate_app test_decision_engine test_workspace
+python climate_validation.py
+python decision_audit.py
+python render_decision_report.py
+python package_app.py
+python verify_package.py
+```
 
-Recorded savings are historical dataset outcomes. Aggregate peer evidence is not a guarantee of savings for another company, nor is a regression estimate a causal impact assessment. The time basis of the recorded savings fields has not been independently established, so the updated analysis reports the units present in the source rather than assuming annual savings or monthly payback. The availability of each descriptor before an initiative is undertaken also needs to be verified for a prospective deployment.
+The two original-data audit scripts require the original Parquet at `data/company_initiatives.parquet`. They generate aggregate reports without exporting individual company records. The evaluation SVG can also be regenerated from the retained aggregate report:
 
-The original public Power BI dashboard is retained; it has not been freshly evaluated in Power BI Desktop as part of the new Python workflow. The raw data provenance and redistribution terms should be reviewed before publishing further copies.
+```bash
+python render_decision_report.py --input docs/evaluation/decision-audit.json
+```
+
+Browser validation uses Chromium and Playwright. The application is exercised with the illustrative demo and the original dataset, covering search, pagination, cross-page comparison, budget filtering, error states, responsive behaviour and a standalone package launch.
+
+## Repository structure
+
+| File | Responsibility |
+| --- | --- |
+| `climate_app.py` / `workspace.py` | Local Flask application and decision workflow |
+| `decision_engine.py` | Cohort aggregation, similarity, evidence support, quartiles and ranking |
+| `demo_data.py` | Deterministic fictional dataset |
+| `climate_validation.py` | Data validation and company-disjoint regression |
+| `decision_audit.py` | Retrospective company-balanced diagnostic |
+| `render_decision_report.py` | Reproducible aggregate SVG |
+| `templates/`, `static/` | Responsive interface |
+| `docs/` | Screenshots and aggregate evaluation evidence |
+
+The [Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiZGYxMThkYmEtOWY4NS00NWEyLWJjM2EtM2NhN2Y1YzJjZDNlIiwidCI6IjY2NjYxMWFjLTE1NjktNDhjYy1iYjg5LWY2MjZkY2JmMjkxMSJ9&embedImagePlaceholder=true&pageName=0de1aa8aaa5d2237e1bb) and original `smb_data_analysis/dashboard.pbix` provide complementary exploratory visual analytics. They are retained separately from the Python application.
+
+## Scope and data considerations
+
+Historical records are not a guarantee of savings or proof of causal impact. The source does not establish a uniform time basis for financial savings; no annualised return or payback period is inferred. Negative savings are retained. The cohort approach does not guarantee that businesses are representative of the wider SMB population, and five-company suppression alone is not an anonymity guarantee. Original data provenance and redistribution rights need to be verified independently. The code-only package excludes the original data, existing saved models and PBIX. The Power BI report has not been freshly validated in Power BI Desktop.

@@ -23,3 +23,8 @@ The workspace is an actual Flask route with server-side pagination, search and s
 [Initial comparison](review/iteration-01/comparison.jpg) · [Initial mobile layout](review/iteration-01/mobile.jpg)
 
 The screenshots are retained as engineering review evidence, not final marketing images. Review identified duplicate results in the comparison view, an unnecessarily tall mobile profile and inconsistent GBP formatting. This round removes the repeated results panel, makes mobile profile editing collapsible and supports comparing initiatives across all result pages. The revised implementation still requires fresh validation.
+
+
+## Round 4 — corrected comparator and expanded use cases
+
+The corrected [workflow](https://github.com/LeonardLeo/ClimateAction-Insights-SMB/actions/runs/47841222622) passed 22 tests, demo and original-data browser scenarios, and a fresh launch from the extracted application ZIP. The audit covered 24 cohorts and 120 held companies, reporting 2,437 matched outcomes. The comparison now includes graphic quartile ranges and percentile-rank explanations, with a focused mobile metric view added in the next commit. No new raw company data has been published.
