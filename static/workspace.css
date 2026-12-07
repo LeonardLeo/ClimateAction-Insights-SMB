@@ -4,3 +4,5 @@
 .demo-banner{padding:10px 14px;border:1px solid #d5c39b;background:#fcf7e9;color:#624a1a;border-radius:8px;margin-bottom:16px;font-size:12px}.demo-banner strong{font-weight:750}
 
 .range-track{height:8px;border-radius:4px;background:#e2e8de;position:relative;margin:11px 4px 4px}.range-band{position:absolute;top:1px;height:6px;background:#86ad94;border-radius:4px;min-width:2px}.range-marker{position:absolute;top:-2px;width:3px;height:12px;border-radius:2px;background:#173b31;transform:translateX(-50%)}
+
+.metric-control{display:none}.metric-control label{display:block;font-size:12px;font-weight:650;margin-bottom:5px}@media(max-width:600px){.js .metric-control{display:block;margin-top:15px}.js .compare-grid .metric-muted{display:none}.compare-grid article{padding:12px}.compare-grid .measure{margin-top:8px}.compare-grid .measure:last-child{padding-bottom:0}}

@@ -41,6 +41,19 @@ def run():
             assert page.locator(".compare-grid article").count()==2
             assert page.locator(".ranked").count()==0
             shot(page,"comparison")
+            page.set_viewport_size({"width":390,"height":844})
+            assert page.locator("#mobile-metric").is_visible()
+            assert page.locator(".compare-grid [data-metric=carbon]:visible").count()==2
+            assert page.locator(".compare-grid [data-metric=capital]:visible").count()==0
+            page.locator("#mobile-metric").select_option("capital")
+            assert page.locator(".compare-grid [data-metric=capital]:visible").count()==2
+            assert page.locator(".compare-grid [data-metric=carbon]:visible").count()==0
+            assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+            shot(page,"mobile_comparison")
+            page.locator("#mobile-metric").select_option("all")
+            assert page.locator(".compare-grid [data-metric=carbon]:visible").count()==2
+            page.set_viewport_size({"width":1440,"height":1000})
+            assert not page.locator("#mobile-metric").is_visible()
             page.get_by_role("link",name="Close comparison").click()
             page.locator(".all-compare summary").click()
             options=page.locator("#compare-option-0 option").all_text_contents()
