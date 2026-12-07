@@ -4,7 +4,7 @@ import zipfile
 root=Path(__file__).resolve().parent
 out=root/"results-validation"
 out.mkdir(exist_ok=True)
-files=["climate_app.py","climate_validation.py","README.md","ABOUT.md","requirements-validation.txt","test_climate_app.py","test_climate_validation.py","templates/climate.html","static/climate.css","package_app.py"]
+files=["climate_app.py","climate_validation.py","decision_engine.py","workspace.py","test_decision_engine.py","test_workspace.py","templates/workspace.html","static/workspace.css","README.md","ABOUT.md","requirements-validation.txt","test_climate_app.py","test_climate_validation.py","templates/climate.html","static/climate.css","package_app.py"]
 with zipfile.ZipFile(out/"ClimateAction-Insights-Local-Explorer.zip","w",zipfile.ZIP_DEFLATED) as z:
     for path in files:z.write(root/path,path)
 with zipfile.ZipFile(out/"ClimateAction-Insights-Local-Explorer.zip") as z:

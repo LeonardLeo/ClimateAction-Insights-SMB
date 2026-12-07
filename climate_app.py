@@ -37,6 +37,8 @@ def create_app(frame=None):
         return render_template("climate.html",choices=choices,labels=labels,industry=industry,geography=geography,
                                employees=employees,emissions=emissions,rows=rows,error=error,searched=searched,
                                n_companies=int(cohorts.get((industry,geography),0)))
+    from workspace import register_workspace
+    register_workspace(app,frame)
     return app
 
 if __name__=="__main__":
