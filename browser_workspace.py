@@ -45,6 +45,7 @@ def run():
             audit_accessibility(page,"desktop-results")
             page.keyboard.press("Tab")
             assert page.evaluate("document.activeElement !== document.body")
+            page.evaluate("document.activeElement.blur()")
             shot(page,"desktop")
             page.screenshot(path="results-validation/workspace/desktop-viewport.png",full_page=False)
             page.get_by_role("link",name="Next").click()

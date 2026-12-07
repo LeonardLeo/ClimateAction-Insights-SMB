@@ -34,8 +34,8 @@ def opportunity_map(rows):
         return f"{v:g}"
     xl,xh,xs=bounds([r["capital"]["median"] for r in rows])
     yl,yh,ys=bounds([r["carbon"]["median"] for r in rows])
-    x=lambda v:58+v/(xh-xl)*506-xl/(xh-xl)*506
-    y=lambda v:205-(v-yl)/(yh-yl)*179
+    x=lambda v:58+(v-xl)/(xh-xl)*692
+    y=lambda v:193-(v-yl)/(yh-yl)*167
     def ticks(lo,hi,step,pos):
         return [{"pos":pos(lo+i*step),"label":label(lo+i*step)} for i in range(round((hi-lo)/step)+1)]
     pts=[{"x":x(r["capital"]["median"]),"y":y(r["carbon"]["median"]),"name":r["initiative"],
